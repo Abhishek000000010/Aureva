@@ -9,8 +9,15 @@ const fundsRoutes = require('./routes/funds');
 
 const app = express();
 
+const allowedOrigins = [
+  process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.replace(/\/$/, '') : '',
+  'https://aureva-xi.vercel.app',
+  'https://aureva-fund-insight-tracker.vercel.app',
+  'http://localhost:5173'
+].filter(Boolean);
+
 app.use(cors({
-  origin: [process.env.CLIENT_ORIGIN, 'https://aureva-fund-insight-tracker.vercel.app'],
+  origin: allowedOrigins,
   credentials: true,
 }));
 app.use(express.json());
